@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Updates</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        #updates { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; }
+        .update { margin: 5px 0; padding: 5px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Real-Time Order Updates</h1>
+    <div id="updates"></div>
+    <button onclick="addSampleOrder()">Add Sample Order (Test)</button>
+
+    <script>
+        // Connect to server
+        const socket = io();
+
+        // Listen for updates
+        socket.on('orderUpdate', (data) => {
+            const updatesDiv = document.getElementById('updates');
+            const updateDiv = document.createElement('div');
+            updateDiv.className = 'update';
+            updateDiv.innerHTML = `<strong>${data.message}</strong><br><small>Full: ${JSON.stringify(data.fullData)}</small>`;
+            updatesDiv.appendChild(updateDiv);
+            updatesDiv.scrollTop = updatesDiv.scrollHeight;  // Auto-scroll
+        });
+
+        // Test function: Simulate DB insert (open MySQL and run INSERT to see it here)
+        function addSampleOrder() {
+            alert('Run this in MySQL: INSERT INTO orders (customer_name, product_name, status) VALUES ("Test User", "Test Product", "pending");');
+        }
+    </script>
+</body>
+</html>
